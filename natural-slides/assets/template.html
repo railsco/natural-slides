@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資料タイトル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 書体を変えたら family= の部分も書き換える -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   natural-slides template
+   数字の根拠は references/design-rules.md
+   ブランドを変えるときは :root の値だけ書き換える
+   ========================================================= */
+:root {
+  --main: #2F3237;
+  --accent: var(--main);          /* アクセント未設定ならメインと同じ */
+  --tint-1: color-mix(in srgb, var(--main) 8%, #FFFFFF);
+  --tint-2: color-mix(in srgb, var(--main) 16%, #FFFFFF);
+  --muted: color-mix(in srgb, var(--main) 55%, #FFFFFF); /* 出典・時点だけに使う */
+  --font-latin: "Montserrat";
+  --font-ja: "Noto Sans JP";
+  --line: 7px;                    /* 箱・円の枠線 6〜9px */
+  --rule: 2px;                    /* 表の罫線・タイトル下の区切り線だけ */
+  --z: 1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #E6E7E9; }
+body {
+  background: #E6E7E9;
+  font-family: var(--font-latin), var(--font-ja), sans-serif;
+  color: var(--main);
+  -webkit-font-smoothing: antialiased;
+}
+.deck { display: flex; flex-direction: column; align-items: center; gap: calc(32px * var(--z)); padding: 24px 0; }
+
+/* ---------- スライド ---------- */
+.slide {
+  zoom: var(--z);
+  position: relative;
+  width: 1920px; height: 1080px;
+  background: #FFFFFF;              /* 真っ白。温かい白にしない */
+  padding: 88px 240px 72px;         /* 左右 240px 以上 */
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  word-break: auto-phrase;          /* 和文を文節で改行 */
+  line-break: strict;
+}
+.capture .slide { zoom: 1; }
+
+/* ---------- タイトル ---------- */
+.title {
+  font-size: 58px; font-weight: 700; line-height: 1.35;
+  padding-bottom: 28px;
+  border-bottom: var(--rule) solid var(--main);   /* 細い線はここと表だけ */
+}
+.content { flex: 1; min-height: 0; margin-top: 56px; margin-bottom: 40px; display: flex; }
+.content > * { flex: 1; }
+
+/* ---------- フッター ---------- */
+.footer {
+  position: absolute; left: 240px; right: 240px; bottom: 28px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 40px;
+  line-height: 1.4;
+}
+.source, .asof { font-size: 19px; font-weight: 400; color: var(--muted); }
+.footer-right { display: flex; align-items: center; gap: 28px; margin-left: auto; }
+.company { font-size: 19px; font-weight: 700; }
+.pageno { font-size: 19px; font-weight: 700; font-family: var(--font-latin); }
+.logo { height: 36px; width: auto; display: block; }
+
+/* ---------- 共通 ---------- */
+.nw { white-space: nowrap; }
+.em { color: var(--accent); }
+.ph { background: var(--tint-2); padding: 0 0.15em; white-space: nowrap; }  /* [00] 空欄 */
+.latin { font-family: var(--font-latin); }
+
+/* ---------- 表紙 ---------- */
+.slide.cover { padding: 0; }
+.cover-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 240px; }
+.cover-title { font-size: 96px; font-weight: 700; line-height: 1.3; }
+.cover-sub { font-size: 36px; font-weight: 500; margin-top: 40px; }
+.cover-band {
+  height: 300px; background: var(--main); color: #FFFFFF;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 240px;
+}
+.cover-band .company, .cover-band .date { font-size: 32px; font-weight: 700; }
+.cover-band .logo { height: 64px; }
+
+/* ---------- 円番号の要点 ---------- */
+.points { display: flex; flex-direction: column; gap: 20px; }
+.point { flex: 1; display: flex; align-items: center; gap: 48px; background: var(--tint-1); padding: 24px 56px; }
+.points.plain .point { background: none; padding: 0; }   /* イラストの横など、帯を敷かないとき */
+.circle-num {
+  flex: none; width: 84px; height: 84px; border-radius: 50%;
+  border: var(--line) solid var(--main); background: #FFFFFF;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-latin); font-size: 38px; font-weight: 700; line-height: 1;
+}
+.point-text { font-size: 40px; font-weight: 700; line-height: 1.45; }
+.point-sub { font-size: 28px; font-weight: 500; line-height: 1.6; margin-top: 8px; }
+
+/* ---------- 大きな数字 ---------- */
+.big { display: flex; align-items: center; gap: 96px; background: var(--tint-1); padding: 0 104px; }
+.big-figure { flex: none; display: flex; align-items: baseline; font-family: var(--font-latin); font-weight: 700; line-height: 1; white-space: nowrap; }
+.big-value { font-size: 340px; letter-spacing: -0.02em; }
+.big-unit { font-size: 128px; margin-left: 12px; font-family: var(--font-ja); }
+.big-claim { font-size: 48px; font-weight: 700; line-height: 1.5; }
+.big-claim .point-sub { margin-top: 24px; }
+
+/* ---------- 工程フロー ---------- */
+.flow { display: flex; align-items: stretch; gap: 0; }
+.step {
+  flex: 1; border: var(--line) solid var(--main);
+  padding: 44px 36px; display: flex; flex-direction: column; justify-content: center; gap: 20px;
+}
+.step.fill { background: var(--main); color: #FFFFFF; }
+.step-no { font-family: var(--font-latin); font-size: 64px; font-weight: 700; line-height: 1; }
+.step-name { font-size: 40px; font-weight: 700; line-height: 1.35; }
+.step-text { font-size: 28px; font-weight: 500; line-height: 1.6; }
+.arrow-r {
+  flex: none; align-self: center; width: 72px; height: 88px; margin: 0 20px;
+  background: var(--main);
+  clip-path: polygon(0 30%, 55% 30%, 55% 0, 100% 50%, 55% 100%, 55% 70%, 0 70%);
+}
+.arrow-d {
+  flex: none; align-self: center; width: 88px; height: 64px; margin: 16px 0;
+  background: var(--main);
+  clip-path: polygon(30% 0, 70% 0, 70% 50%, 100% 50%, 50% 100%, 0 50%, 30% 50%);
+}
+
+/* ---------- ピラミッド ---------- */
+.pyramid-wrap { display: grid; grid-template-columns: 760px 1fr; gap: 72px; }
+.pyramid { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.layer {
+  width: 100%; flex: 1; display: flex; align-items: center; justify-content: center; text-align: center;
+  background: var(--tint-2); font-size: 34px; font-weight: 700; line-height: 1.35;
+  /* --w0 = 上辺の幅、--w1 = 下辺の幅（ピラミッド全体の幅に対する%） */
+  clip-path: polygon(calc(50% - var(--w0) / 2) 0, calc(50% + var(--w0) / 2) 0, calc(50% + var(--w1) / 2) 100%, calc(50% - var(--w1) / 2) 100%);
+}
+.layer.top { background: var(--main); color: #FFFFFF; padding-top: 7%; }
+.layer.mid { background: color-mix(in srgb, var(--main) 30%, #FFFFFF); }
+.pyramid-notes { display: flex; flex-direction: column; justify-content: space-around; }
+.pyramid-notes .point-text { font-size: 36px; }
+
+/* ---------- 表 ---------- */
+.table { width: 100%; border-collapse: collapse; font-size: 30px; line-height: 1.5; }
+.table th, .table td { padding: 26px 24px; text-align: left; vertical-align: middle; border-bottom: var(--rule) solid var(--main); }
+.table thead th { font-size: 28px; font-weight: 700; border-bottom-width: var(--rule); }
+.table td { font-weight: 500; }
+.table td.strong, .table th.row { font-weight: 700; }
+.table .col-hl { background: var(--tint-1); }
+.table .num { font-family: var(--font-latin); font-weight: 700; text-align: right; white-space: nowrap; }
+
+/* ---------- 2×2 マトリクス ---------- */
+.matrix { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 28px; }
+.cell { border: var(--line) solid var(--main); padding: 36px 44px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.cell.fill { background: var(--main); color: #FFFFFF; }
+.cell-name { font-size: 40px; font-weight: 700; line-height: 1.35; }
+.cell-text { font-size: 28px; font-weight: 500; }
+
+/* ---------- タイムライン ---------- */
+/* 年 → 点 → 点から下へ伸びる太い縦線と説明。縦線がコンテンツ領域の下端まで伸びて余白を埋める */
+.timeline { position: relative; display: flex; align-items: stretch; }
+.timeline-bar { position: absolute; left: 0; right: 0; top: 152px; height: var(--line); background: var(--main); }
+.tl-item { position: relative; flex: 1; display: flex; flex-direction: column; padding-right: 32px; }
+.tl-year { font-family: var(--font-latin); font-size: 96px; font-weight: 700; line-height: 1; height: 96px; margin-bottom: 28px; white-space: nowrap; }
+.tl-dot { flex: none; width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; border: var(--line) solid var(--main); }
+.tl-body { flex: 1; margin-left: 28px; border-left: var(--line) solid var(--main); padding: 40px 0 0 36px; }
+.tl-item.now .tl-dot { background: var(--accent); border-color: var(--accent); }
+.tl-name { font-size: 40px; font-weight: 700; line-height: 1.4; }
+.tl-text { font-size: 30px; font-weight: 500; margin-top: 14px; }
+
+/* ---------- 1つ大きく・2つ小さく ---------- */
+.hero-split { display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr 1fr; gap: 28px; }
+.hero-split .main { grid-row: span 2; background: var(--main); color: #FFFFFF; padding: 56px; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; }
+.hero-split .sub { border: var(--line) solid var(--main); padding: 36px 44px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.hero-split .main .cell-name { font-size: 52px; }
+
+/* ---------- イラスト＋要点 ---------- */
+.illust-split { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.illust-split img { width: 100%; height: 100%; max-height: 760px; object-fit: contain; display: block; }
+
+/* ---------- 結論（まとめ） ---------- */
+.closing { display: flex; flex-direction: column; justify-content: center; }
+.closing-text { font-size: 88px; font-weight: 700; line-height: 1.45; }
+.closing-box { margin-top: 80px; background: var(--main); color: #FFFFFF; padding: 64px 72px; font-size: 40px; font-weight: 700; line-height: 1.5; }
+
+/* ---------- 印刷・PDF ---------- */
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  html, body { background: #FFFFFF; }
+  .deck { display: block; padding: 0; }
+  .slide { zoom: 1; break-after: page; }
+}
+</style>
+</head>
+<body>
+<main class="deck">
+
+<!-- ===== 1. 表紙 ===== -->
+<section class="slide cover">
+  <div class="cover-body">
+    <h1 class="cover-title">資料のタイトルを<br>ここに入れる</h1>
+  </div>
+  <div class="cover-band">
+    <div class="company">会社名</div>
+    <div class="date latin">2026.11</div>
+  </div>
+</section>
+
+<!-- ===== 2. 以降は references/layouts.md の型を貼って組む ===== -->
+
+</main>
+<script>
+/* 画面幅に合わせて縮小表示。矢印キー・スペースでページ送り */
+(function () {
+  const root = document.documentElement;
+  const fit = () => root.style.setProperty('--z', Math.min(1, (window.innerWidth - 48) / 1920));
+  fit(); window.addEventListener('resize', fit);
+  const slides = () => Array.from(document.querySelectorAll('.slide'));
+  const current = () => {
+    const mid = window.innerHeight / 2;
+    let best = 0, dist = Infinity;
+    slides().forEach((s, i) => { const r = s.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - mid); if (d < dist) { dist = d; best = i; } });
+    return best;
+  };
+  document.addEventListener('keydown', (e) => {
+    const k = e.key; let d = 0;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') d = 1;
+    if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') d = -1;
+    if (!d) return;
+    e.preventDefault();
+    const s = slides(); const i = Math.max(0, Math.min(s.length - 1, current() + d));
+    s[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  /* ページ番号を自動で振る（表紙は除く） */
+  slides().forEach((s, i) => { const p = s.querySelector('.pageno'); if (p && !p.textContent.trim()) p.textContent = String(i + 1).padStart(2, '0'); });
+})();
+</script>
+</body>
+</html>
