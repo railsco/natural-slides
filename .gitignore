@@ -1,3 +1,4 @@
 check/
 *.pyc
 __pycache__/
+dist/
