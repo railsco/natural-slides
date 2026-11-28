@@ -69,6 +69,7 @@ body {
   line-height: 1.4;
 }
 .source, .asof { font-size: 19px; font-weight: 400; color: var(--muted); }
+/* 時点は出典の行に括弧で書く：出典：〇〇（2025年12月時点）。数字の近くに置くときだけ .asof を単独で使う */
 .footer-right { display: flex; align-items: center; gap: 28px; margin-left: auto; }
 .company { font-size: 19px; font-weight: 700; }
 .pageno { font-size: 19px; font-weight: 700; font-family: var(--font-latin); }
@@ -90,6 +91,7 @@ body {
   display: flex; align-items: center; justify-content: space-between; padding: 0 240px;
 }
 .cover-band .company, .cover-band .date { font-size: 32px; font-weight: 700; }
+.cover-band .date { margin-left: auto; }   /* 会社名がなくても日付は右に残る */
 .cover-band .logo { height: 64px; }
 
 /* ---------- 円番号の要点 ---------- */
@@ -108,21 +110,25 @@ body {
 /* ---------- 大きな数字 ---------- */
 .big { display: flex; align-items: center; gap: 96px; background: var(--tint-1); padding: 0 104px; }
 .big-figure { flex: none; display: flex; align-items: baseline; font-family: var(--font-latin); font-weight: 700; line-height: 1; white-space: nowrap; }
-.big-value { font-size: 340px; letter-spacing: -0.02em; }
-.big-unit { font-size: 128px; margin-left: 12px; font-family: var(--font-ja); }
-.big-claim { font-size: 48px; font-weight: 700; line-height: 1.5; }
+.big-value { font-size: 320px; letter-spacing: -0.02em; }
+.big-value.ph { font-size: 220px; }      /* [00] は幅を取るので小さく */
+.big-unit { font-size: 120px; margin-left: 12px; font-family: var(--font-ja); }
+.big-claim { flex: 1; min-width: 0; font-size: 48px; font-weight: 700; line-height: 1.5; }
+/* 数字が5桁以上・単位が長いときは縦積み：数字の下に一文 */
+.big.stack { flex-direction: column; align-items: flex-start; justify-content: center; gap: 40px; }
+.big.stack .big-claim { flex: none; }
 .big-claim .point-sub { margin-top: 24px; }
 
 /* ---------- 工程フロー ---------- */
 .flow { display: flex; align-items: stretch; gap: 0; }
 .step {
   flex: 1; border: var(--line) solid var(--main);
-  padding: 44px 36px; display: flex; flex-direction: column; justify-content: center; gap: 20px;
+  padding: 48px 44px; display: flex; flex-direction: column; gap: 18px;
 }
 .step.fill { background: var(--main); color: #FFFFFF; }
-.step-no { font-family: var(--font-latin); font-size: 64px; font-weight: 700; line-height: 1; }
-.step-name { font-size: 40px; font-weight: 700; line-height: 1.35; }
-.step-text { font-size: 28px; font-weight: 500; line-height: 1.6; }
+.step-no { font-family: var(--font-latin); font-size: 96px; font-weight: 700; line-height: 1; margin-bottom: auto; }  /* 番号は上、名前と説明は下に寄せて箱の中を使い切る */
+.step-name { font-size: 46px; font-weight: 700; line-height: 1.35; }
+.step-text { font-size: 30px; font-weight: 500; line-height: 1.6; }
 .arrow-r {
   flex: none; align-self: center; width: 72px; height: 88px; margin: 0 20px;
   background: var(--main);
@@ -173,8 +179,8 @@ body {
 .tl-dot { flex: none; width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; border: var(--line) solid var(--main); }
 .tl-body { flex: 1; margin-left: 28px; border-left: var(--line) solid var(--main); padding: 40px 0 0 36px; }
 .tl-item.now .tl-dot { background: var(--accent); border-color: var(--accent); }
-.tl-name { font-size: 40px; font-weight: 700; line-height: 1.4; }
-.tl-text { font-size: 30px; font-weight: 500; margin-top: 14px; }
+.tl-name { font-size: 42px; font-weight: 700; line-height: 1.4; }
+.tl-text { font-size: 30px; font-weight: 500; margin-top: 14px; line-height: 1.55; }
 
 /* ---------- 1つ大きく・2つ小さく ---------- */
 .hero-split { display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr 1fr; gap: 28px; }

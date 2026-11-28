@@ -52,7 +52,9 @@ PPTX の中では欧文に `Montserrat`、和文に `Noto Sans JP`（brand.md �
 PPTX を作ったら、可能なら LibreOffice で PDF にして目で確かめる：
 
 ```bash
-soffice --headless --convert-to pdf deck.pptx
+soffice --headless --convert-to pdf --outdir /絶対パス/pptx_check /絶対パス/deck.pptx
 ```
+
+`--outdir` を省くと、コマンドを実行したフォルダに PDF ができる。
 
 LibreOffice は和文と欧文の間に少し空きを入れて描くので、行内の `[00]` の網掛けが数px ずれて見えることがある。PowerPoint・Googleスライドでは問題にならないので、それ以外の崩れ（はみ出し、重なり、図形の欠け）だけを直す。

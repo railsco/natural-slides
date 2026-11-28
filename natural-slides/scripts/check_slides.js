@@ -158,16 +158,29 @@ function lintInPage() {
     slide.querySelectorAll('img').forEach((img) => { if (!img.complete || img.naturalWidth === 0) add('ERROR', `画像が読み込めない（空き枠）：${img.getAttribute('src')}`); });
     if (/ここに(画像|イラスト|写真)|placeholder|lorem ipsum/i.test(slide.innerText)) add('ERROR', '「ここに画像」などのダミーが残っている');
 
-    // 空欄
-    const ph = (slide.innerText.match(/\[00\][^\s、。]*/g) || []);
-    ph.forEach((p) => add('INFO', `空欄 ${p}`));
+    // 空欄（単位や前後の語も含めて報告する）
+    const seenPh = new Set();
+    slide.querySelectorAll('.ph').forEach((ph) => {
+      const ctx = ph.closest('.big-figure, td, th, .point-text, .point-sub, .source, .cell-text, .step-text, .tl-text, .big-claim, .closing-box, p, li') || ph.parentElement;
+      const t = ctx.textContent.replace(/\s+/g, ' ').trim().slice(0, 40);
+      if (!seenPh.has(t)) { seenPh.add(t); add('INFO', `空欄 「${t}」`); }
+    });
+    const rawPh = (slide.innerText.match(/\[00\]/g) || []).length;
+    if (rawPh > slide.querySelectorAll('.ph').length) add('WARN', '`.ph` で囲んでいない [00] がある（<span class="ph">[00]</span> にする）');
 
-    // 泣き別れ（最終行が2文字以下）
-    slide.querySelectorAll('.title, .cover-title, .point-text, .big-claim, .closing-text, .step-name, .cell-name, .tl-name').forEach((el) => {
-      const tn = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) tn.push(n);
+    // 改行の点検：泣き別れ（最終行が2文字以下）と細切れ（1行が短すぎる）
+    const textLeaves = Array.from(slide.querySelectorAll('*')).filter(visible).filter((e) => directText(e).length > 0 && !inAny(e, '.footer'));
+    textLeaves.forEach((el) => {
       const lines = []; let lastTop = null;
-      tn.forEach((node) => { const t = node.textContent; for (let i = 0; i < t.length; i++) { if (/\s/.test(t[i])) continue; const rg = document.createRange(); rg.setStart(node, i); rg.setEnd(node, i + 1); const rr = rg.getClientRects()[0]; if (!rr || !rr.width) continue; if (lastTop === null || rr.top > lastTop + rr.height * 0.5) { lines.push(''); lastTop = rr.top; } lines[lines.length - 1] += t[i]; } });
+      const walkT = (node) => node.childNodes.forEach((n) => {
+        if (n.nodeType === 3) { const t = n.textContent; for (let i = 0; i < t.length; i++) { if (/\s/.test(t[i])) continue; const rg = document.createRange(); rg.setStart(n, i); rg.setEnd(n, i + 1); const rr = rg.getClientRects()[0]; if (!rr || !rr.width) continue; if (lastTop === null || rr.top > lastTop + rr.height * 0.5) { lines.push(''); lastTop = rr.top; } lines[lines.length - 1] += t[i]; } }
+        else if (n.nodeType === 1 && ['inline', 'inline-block'].includes(getComputedStyle(n).display)) walkT(n);
+      });
+      walkT(el);
       if (lines.length >= 2 && lines[lines.length - 1].length <= 2) add('WARN', `最終行が「${lines[lines.length - 1]}」だけの泣き別れ：${label(el)}`);
+      const fsz = parseFloat(getComputedStyle(el).fontSize);
+      const maxLen = Math.max(...lines.map((l) => l.length));
+      if (lines.length >= 3 && maxLen <= 7 && fsz < 120) add('WARN', `1行が${maxLen}文字以下で${lines.length}行に細切れ：${label(el)}。文を短くするか、箱を広げるか、型を変える`);
     });
 
     results.push({ slide: idx + 1, kind: kinds[idx], issues });
