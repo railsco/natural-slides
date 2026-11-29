@@ -178,6 +178,7 @@ function lintInPage() {
       });
       walkT(el);
       if (lines.length >= 2 && lines[lines.length - 1].length <= 2) add('WARN', `最終行が「${lines[lines.length - 1]}」だけの泣き別れ：${label(el)}`);
+      lines.slice(0, -1).forEach((l, i) => { if (i > 0 && l.length <= 2) add('WARN', `途中の行が「${l}」だけの不自然な改行：${label(el)}`); });
       const fsz = parseFloat(getComputedStyle(el).fontSize);
       const maxLen = Math.max(...lines.map((l) => l.length));
       if (lines.length >= 3 && maxLen <= 7 && fsz < 120) add('WARN', `1行が${maxLen}文字以下で${lines.length}行に細切れ：${label(el)}。文を短くするか、箱を広げるか、型を変える`);
