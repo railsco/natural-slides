@@ -44,7 +44,7 @@ natural-slides/
 ### Claude のチャット（ブラウザ版・アプリ）
 
 1. 「設定」→「機能」で「クラウドでコードを実行」と「外部ネットワークへの通信を許可」をオンにする。
-2. 新しいチャットで、このリポジトリのURLを貼って「natural-slides のスキルを使えるようにして」と送る。
+2. 新しいチャットで「https://github.com/railsco/natural-slides のスキルを使えるようにして」と送る。
 3. 「Skillsを保存」のカードが出たら保存を押す。
 
 うまくいかないときは、`natural-slides` フォルダを zip にして「設定」→「Skills」からアップロードしてください。
@@ -52,7 +52,7 @@ natural-slides/
 ### Claude Code
 
 ```bash
-git clone <このリポジトリのURL> /tmp/natural-slides-repo
+git clone https://github.com/railsco/natural-slides /tmp/natural-slides-repo
 mkdir -p ~/.claude/skills
 cp -r /tmp/natural-slides-repo/natural-slides ~/.claude/skills/
 ```
