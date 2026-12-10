@@ -1,0 +1,11 @@
+# gitleaks 設定: 既定ルールを使い、フックのテスト用ダミー値だけ除外する
+[extend]
+useDefault = true
+
+[allowlist]
+description = "フックのテストに含まれる検知用ダミー値（本物の秘密情報ではない）"
+paths = [
+  '''\.claude/hooks/tests/test_hooks\.sh''',
+  # 履歴上の旧パス（このテストファイルを移動する前のコミット）
+  '''claude-harness/tests/test_hooks\.sh''',
+]
