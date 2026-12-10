@@ -4,3 +4,6 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # 公開直後のバージョンは乗っ取り・不具合のリスクがあるため、7日待ってから更新する
+    cooldown:
+      default-days: 7
